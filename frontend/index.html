@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -48,7 +47,7 @@
     </div>
 
     <!-- Navigation -->
-    <header class="w-full bg-white border-b border-gray-100">
+    <header class="w-full bg-white border-b border-gray-100 relative">
 
         <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
 
@@ -82,7 +81,6 @@
             </a>
 
             <!-- Desktop Menu -->
-            <!-- Desktop Menu -->
             <div class="hidden md:flex items-center gap-9 text-sm font-medium">
 
                 <a href="index.html" class="hover:text-coral transition">Home</a>
@@ -90,14 +88,13 @@
                 <a href="shop.html?category=men" class="hover:text-coral transition">Men</a>
                 <a href="shop.html?category=women" class="hover:text-coral transition">Women</a>
                 <a href="shop.html?category=accessories" class="hover:text-coral transition">Accessories</a>
-               
 
             </div>
 
             <!-- Navigation Icons -->
             <div class="flex items-center gap-5">
 
-                <button aria-label="Search" class="hover:text-coral">
+                <button id="nav-search-btn" type="button" aria-label="Search" class="hover:text-coral transition">
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.7"
                         class="w-6 h-6">
@@ -145,7 +142,25 @@
 
         </nav>
 
-        <!-- Mobile Menu -->
+        <!-- Search Overlay Bar -->
+        <div id="search-bar-overlay" class="hidden bg-cream border-t border-gray-200 px-6 py-4">
+            <form id="nav-search-form" class="max-w-2xl mx-auto flex items-center gap-2">
+                <input
+                    type="text"
+                    id="nav-search-input"
+                    placeholder="Search shirts, dresses, accessories..."
+                    class="w-full bg-white border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:border-coral"
+                    required
+                />
+                <button type="submit" class="bg-coral text-white px-6 py-2.5 text-sm font-semibold hover:bg-dark transition">
+                    Search
+                </button>
+                <button type="button" id="close-search-btn" aria-label="Close search" class="px-3 py-2.5 text-gray-500 hover:text-dark text-sm">
+                    ✕
+                </button>
+            </form>
+        </div>
+
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden px-6 pb-5 space-y-4 text-sm">
             <a href="index.html" class="block">Home</a>
@@ -153,7 +168,6 @@
             <a href="shop.html?category=men" class="block">Men</a>
             <a href="shop.html?category=women" class="block">Women</a>
             <a href="shop.html?category=accessories" class="block">Accessories</a>
-            
         </div>
 
     </header>
@@ -189,9 +203,9 @@
                         SHOP NOW →
                     </a>
 
-</div>
+                </div>
 
-  <div class="relative mx-auto w-full max-w-[460px] py-4 isolate">
+                <div class="relative mx-auto w-full max-w-[460px] py-4 isolate">
                     <div class="absolute inset-3 bg-coral/25 rounded-2xl rotate-3 -z-10"></div>
                     <div class="relative h-[390px] md:h-[500px] overflow-hidden bg-white p-3 pb-8 rounded-2xl shadow-xl -rotate-2 hover:rotate-0 transition duration-500">
                         <img
@@ -221,7 +235,7 @@
 
             </div>
 
-           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 
                 <a href="shop.html?category=men" class="group relative h-[380px] overflow-hidden bg-gray-100">
 
@@ -237,7 +251,7 @@
                     </div>
                 </a>
 
-               <a href="shop.html?category=women" class="group relative h-[380px] overflow-hidden bg-gray-100">
+                <a href="shop.html?category=women" class="group relative h-[380px] overflow-hidden bg-gray-100">
 
                     <img src="https://images.pexels.com/photos/9432674/pexels-photo-9432674.jpeg"
                         alt="Women's fashion"
@@ -382,9 +396,42 @@
     <!-- JavaScript -->
     <script src="js/main.js"></script>
     <script src="js/nav-auth.js"></script>
-
     <script src="js/animations.js"></script>
+
+    <!-- Search Bar Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchBtn = document.getElementById('nav-search-btn');
+            const closeSearchBtn = document.getElementById('close-search-btn');
+            const searchOverlay = document.getElementById('search-bar-overlay');
+            const searchForm = document.getElementById('nav-search-form');
+            const searchInput = document.getElementById('nav-search-input');
+
+            if (searchBtn && searchOverlay) {
+                searchBtn.addEventListener('click', () => {
+                    searchOverlay.classList.toggle('hidden');
+                    if (!searchOverlay.classList.contains('hidden')) {
+                        searchInput?.focus();
+                    }
+                });
+            }
+
+            if (closeSearchBtn && searchOverlay) {
+                closeSearchBtn.addEventListener('click', () => {
+                    searchOverlay.classList.add('hidden');
+                });
+            }
+
+            if (searchForm && searchInput) {
+                searchForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const query = searchInput.value.trim();
+                    if (query) {
+                        window.location.href = `shop.html?search=${encodeURIComponent(query)}`;
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
-
-

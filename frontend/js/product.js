@@ -7,6 +7,71 @@ let product = null;
 let selectedSize = "";
 let quantity = 1;
 
+// MOBILE MENU TOGGLE
+document.getElementById("menu-toggle")?.addEventListener("click", () => {
+    document.getElementById("mobile-menu")?.classList.toggle("hidden");
+});
+
+// NAVBAR SEARCH ICON SUPPORT (WORKS EVEN IF OVERLAY IS NOT IN HTML)
+function initNavbarSearch() {
+    const searchBtn = document.getElementById("nav-search-btn") ||
+        document.querySelector('header button[aria-label="Search"]');
+
+    if (!searchBtn) return;
+
+    let searchOverlay = document.getElementById("search-bar-overlay");
+    if (!searchOverlay) {
+        const header = document.querySelector("header");
+        if (header) {
+            searchOverlay = document.createElement("div");
+            searchOverlay.id = "search-bar-overlay";
+            searchOverlay.className = "hidden bg-cream border-t border-gray-200 px-6 py-4";
+            searchOverlay.innerHTML = `
+                <form id="nav-search-form" class="max-w-2xl mx-auto flex items-center gap-2">
+                    <input
+                        type="text"
+                        id="nav-search-input"
+                        placeholder="Search shirts, dresses, accessories..."
+                        class="w-full bg-white border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:border-coral"
+                        required
+                    />
+                    <button type="submit" class="bg-coral text-white px-6 py-2.5 text-sm font-semibold hover:bg-dark transition">
+                        Search
+                    </button>
+                    <button type="button" id="close-search-btn" aria-label="Close search" class="px-3 py-2.5 text-gray-500 hover:text-dark text-sm">
+                        ✕
+                    </button>
+                </form>
+            `;
+            header.appendChild(searchOverlay);
+        }
+    }
+
+    const searchForm = document.getElementById("nav-search-form");
+    const searchInput = document.getElementById("nav-search-input");
+    const closeSearchBtn = document.getElementById("close-search-btn");
+
+    searchBtn.addEventListener("click", () => {
+        if (!searchOverlay) return;
+        searchOverlay.classList.toggle("hidden");
+        if (!searchOverlay.classList.contains("hidden")) {
+            searchInput?.focus();
+        }
+    });
+
+    closeSearchBtn?.addEventListener("click", () => {
+        searchOverlay?.classList.add("hidden");
+    });
+
+    searchForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const query = searchInput?.value.trim() || "";
+        if (query) {
+            window.location.href = `shop.html?search=${encodeURIComponent(query)}`;
+        }
+    });
+}
+
 // CART COUNTER
 function updateCartCount() {
     const cart = JSON.parse(localStorage.getItem("twentyCart")) || [];
@@ -59,7 +124,8 @@ async function loadProduct() {
             category: raw.category || "Collection",
             description: raw.description || "Premium everyday fashion, designed for comfort and style.",
             sizes: Array.isArray(raw.sizes) && raw.sizes.length ? raw.sizes : ["S", "M", "L", "XL"],
-            images: imageList
+            images: imageList,
+            inStock: raw.inStock !== false
         };
 
         document.title = product.name + " | TWENTY";
@@ -94,7 +160,7 @@ async function loadProduct() {
         const thumbContainer = document.getElementById("thumbnail-container");
         if (thumbContainer) {
             thumbContainer.innerHTML = product.images.map((image, index) => `
-                <button onclick="changeImage('${image}', this)"
+                <button type="button" onclick="changeImage('${image}', this)"
                     class="border ${index === 0 ? 'border-coral' : 'border-gray-200'} overflow-hidden">
                     <img src="${image}"
                         class="w-full aspect-square object-cover"
@@ -107,7 +173,7 @@ async function loadProduct() {
         const sizeContainer = document.getElementById("size-options");
         if (sizeContainer) {
             sizeContainer.innerHTML = product.sizes.map(size => `
-                <button onclick="selectSize('${size}', this)"
+                <button type="button" onclick="selectSize('${size}', this)"
                     class="size-option-button border border-gray-300 w-12 h-12 text-sm hover:border-coral">
                     ${size}
                 </button>
@@ -117,6 +183,21 @@ async function loadProduct() {
         const colorOptionsEl = document.getElementById("color-options");
         if (colorOptionsEl && colorOptionsEl.parentElement) {
             colorOptionsEl.parentElement.style.display = "none";
+        }
+
+        // HANDLE OUT OF STOCK STATE
+        if (!product.inStock) {
+            const addBtn = document.getElementById("add-to-cart");
+            const buyBtn = document.getElementById("buy-now");
+            if (addBtn) {
+                addBtn.disabled = true;
+                addBtn.textContent = "OUT OF STOCK";
+                addBtn.classList.add("opacity-50", "cursor-not-allowed");
+            }
+            if (buyBtn) {
+                buyBtn.disabled = true;
+                buyBtn.classList.add("opacity-50", "cursor-not-allowed");
+            }
         }
 
         // RELATED PRODUCTS
@@ -196,10 +277,16 @@ document.getElementById("quantity-plus")?.addEventListener("click", () => {
 });
 
 function addProductToCart() {
-    if (!product) return false;
+    if (!product || !product.inStock) return false;
 
     if (!selectedSize) {
-        document.getElementById("size-error")?.classList.remove("hidden");
+        const errEl = document.getElementById("size-error");
+        if (errEl) {
+            errEl.classList.remove("hidden");
+            errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+            alert("Please select a size first.");
+        }
         return false;
     }
 
@@ -240,61 +327,7 @@ function isUserLoggedIn() {
     }
 }
 
-document.getElementById("add-to-cart")?.addEventListener("click", () => {
-    addProductToCart();
-});
-
-document.getElementById("buy-now")?.addEventListener("click", () => {
-    if (!addProductToCart()) return;
-
-    if (!isUserLoggedIn()) {
-        sessionStorage.setItem("twentyRedirectAfterLogin", "checkout.html");
-        window.location.href = "login.html";
-        return;
-    }
-
-    window.location.href = "checkout.html";
-});
-
-document.getElementById("size-guide")?.addEventListener("click", () => {
-    alert(
-        "SIZE GUIDE\n\n" +
-        "S - Small\n" +
-        "M - Medium\n" +
-        "L - Large\n" +
-        "XL - Extra Large\n" +
-        "XXL - Double Extra Large"
-    );
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-    updateCartCount();
-    loadProduct();
-});
-function isUserLoggedIn() {
-    const token = localStorage.getItem("twentyAuthToken");
-    const rawUser = localStorage.getItem("twentyCurrentUser");
-    if (!token || !rawUser || rawUser === "null" || rawUser === "undefined") return false;
-    try {
-        const parsed = JSON.parse(rawUser);
-        return Boolean(parsed && (parsed.email || parsed._id || parsed.id));
-    } catch {
-        return false;
-    }
-}
-
 function handleBuyNowClick() {
-    if (!selectedSize) {
-        const errEl = document.getElementById("size-error");
-        if (errEl) {
-            errEl.classList.remove("hidden");
-            errEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        } else {
-            alert("Please select a size first.");
-        }
-        return;
-    }
-
     if (!addProductToCart()) return;
 
     if (!isUserLoggedIn()) {
@@ -316,4 +349,21 @@ const buyNowBtn = document.getElementById("buy-now") ||
 buyNowBtn?.addEventListener("click", (e) => {
     e.preventDefault();
     handleBuyNowClick();
+});
+
+document.getElementById("size-guide")?.addEventListener("click", () => {
+    alert(
+        "SIZE GUIDE\n\n" +
+        "S - Small\n" +
+        "M - Medium\n" +
+        "L - Large\n" +
+        "XL - Extra Large\n" +
+        "XXL - Double Extra Large"
+    );
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    initNavbarSearch();
+    updateCartCount();
+    loadProduct();
 });

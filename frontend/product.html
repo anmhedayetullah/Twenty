@@ -39,7 +39,7 @@
     </div>
 
     <!-- Navbar -->
-    <header class="w-full bg-white border-b border-gray-100">
+    <header class="w-full bg-white border-b border-gray-100 relative">
         <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
 
             <!-- Brand Logo -->
@@ -75,14 +75,14 @@
 
             <!-- Navigation Icons -->
             <div class="flex items-center gap-5">
-                <a href="shop.html" aria-label="Search" class="hover:text-coral">
+                <button id="nav-search-btn" type="button" aria-label="Search" class="hover:text-coral transition">
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.7"
                         class="w-6 h-6">
                         <circle cx="11" cy="11" r="7"/>
                         <path d="m16 16 4 4"/>
                     </svg>
-                </a>
+                </button>
 
                 <a href="login.html" aria-label="Account" class="hover:text-coral">
                     <svg viewBox="0 0 24 24" fill="none"
@@ -118,6 +118,25 @@
             </div>
 
         </nav>
+
+        <!-- Search Overlay Bar -->
+        <div id="search-bar-overlay" class="hidden bg-cream border-t border-gray-200 px-6 py-4">
+            <form id="nav-search-form" class="max-w-2xl mx-auto flex items-center gap-2">
+                <input
+                    type="text"
+                    id="nav-search-input"
+                    placeholder="Search shirts, dresses, accessories..."
+                    class="w-full bg-white border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:border-coral"
+                    required
+                />
+                <button type="submit" class="bg-coral text-white px-6 py-2.5 text-sm font-semibold hover:bg-dark transition">
+                    Search
+                </button>
+                <button type="button" id="close-search-btn" aria-label="Close search" class="px-3 py-2.5 text-gray-500 hover:text-dark text-sm">
+                    ✕
+                </button>
+            </form>
+        </div>
 
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden px-6 pb-5 space-y-4 text-sm">
@@ -178,7 +197,7 @@
                         class="text-2xl font-bold">
                     </p>
 
-                    <span class="text-xs text-green-700 bg-green-50 px-3 py-2">
+                    <span id="stock-badge" class="text-xs text-green-700 bg-green-50 px-3 py-2">
                         IN STOCK
                     </span>
 

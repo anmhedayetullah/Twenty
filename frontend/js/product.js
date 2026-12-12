@@ -32,13 +32,13 @@ function initNavbarSearch() {
                         type="text"
                         id="nav-search-input"
                         placeholder="Search shirts, dresses, accessories..."
-                        class="w-full bg-white border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:border-coral"
+                        class="w-full bg-white border border-gray-300 rounded-full px-5 py-2.5 text-sm focus:outline-none focus:border-coral"
                         required
                     />
-                    <button type="submit" class="bg-coral text-white px-6 py-2.5 text-sm font-semibold hover:bg-dark transition">
+                    <button type="submit" class="bg-coral text-white rounded-full px-6 py-2.5 text-sm font-semibold hover:bg-dark transition">
                         Search
                     </button>
-                    <button type="button" id="close-search-btn" aria-label="Close search" class="px-3 py-2.5 text-gray-500 hover:text-dark text-sm">
+                    <button type="button" id="close-search-btn" aria-label="Close search" class="w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-black/5 hover:text-dark text-sm transition">
                         ✕
                     </button>
                 </form>
@@ -161,7 +161,7 @@ async function loadProduct() {
         if (thumbContainer) {
             thumbContainer.innerHTML = product.images.map((image, index) => `
                 <button type="button" onclick="changeImage('${image}', this)"
-                    class="border ${index === 0 ? 'border-coral' : 'border-gray-200'} overflow-hidden">
+                    class="rounded-xl border ${index === 0 ? 'border-coral' : 'border-gray-200'} overflow-hidden">
                     <img src="${image}"
                         class="w-full aspect-square object-cover"
                         alt="Product view ${index + 1}">
@@ -174,7 +174,7 @@ async function loadProduct() {
         if (sizeContainer) {
             sizeContainer.innerHTML = product.sizes.map(size => `
                 <button type="button" onclick="selectSize('${size}', this)"
-                    class="size-option-button border border-gray-300 w-12 h-12 text-sm hover:border-coral">
+                    class="size-option-button rounded-lg border border-gray-300 w-12 h-12 text-sm hover:border-coral">
                     ${size}
                 </button>
             `).join("");
@@ -200,7 +200,7 @@ async function loadProduct() {
             }
         }
 
-        // RELATED PRODUCTS
+        // RELATED PRODUCTS (UNIFIED CARD DESIGN)
         const relatedContainer = document.getElementById("related-products");
         if (relatedContainer) {
             const related = allProducts.filter(item =>
@@ -214,15 +214,21 @@ async function loadProduct() {
 
             relatedContainer.innerHTML = recommendations.slice(0, 4).map(item => {
                 const thumb = (Array.isArray(item.images) && item.images[0]) || item.image || "https://placehold.co/800x1000/F8F5F0/D85A30?text=TWENTY";
+                const isOutOfStock = item.inStock === false;
+                const badgeText = isOutOfStock ? "OUT OF STOCK" : (item.badge || "");
+                const badgeStyle = isOutOfStock ? "bg-red-600 text-white" : "bg-dark text-white";
+
                 return `
-                    <a href="product.html?id=${item._id || item.id}" class="group">
-                        <img src="${thumb}"
-                            class="w-full aspect-[3/4] object-cover bg-cream"
-                            alt="${item.name}">
-                        <h3 class="text-sm font-semibold mt-3">${item.name}</h3>
-                        <p class="text-coral font-bold text-sm mt-2">
-                            ৳${Number(item.price || 0).toLocaleString("en-BD")}
-                        </p>
+                    <a href="product.html?id=${item._id || item.id}" class="product-card group">
+                        <div class="product-img-wrap">
+                            ${badgeText ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeStyle}">${badgeText}</span>` : ""}
+                            <img src="${thumb}" alt="${item.name}" class="${isOutOfStock ? "opacity-75" : ""}">
+                        </div>
+                        <div class="product-card-body">
+                            <p class="product-cat">${item.category || "Collection"}</p>
+                            <h3>${item.name}</h3>
+                            <p class="product-price">৳${Number(item.price || 0).toLocaleString("en-BD")}</p>
+                        </div>
                     </a>
                 `;
             }).join("");

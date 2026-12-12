@@ -140,15 +140,16 @@ function renderShopProducts(list) {
             : "bg-dark text-white";
 
         return `
-            <a href="product.html?id=${id}" class="product-card group block">
-                <div class="relative bg-cream overflow-hidden aspect-[4/5]">
-                    ${badgeText ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${badgeStyle}">${badgeText}</span>` : ""}
-                    <img src="${img}" alt="${p.name}"
-                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isOutOfStock ? "opacity-75" : ""}">
+            <a href="product.html?id=${id}" class="product-card group">
+                <div class="product-img-wrap">
+                    ${badgeText ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeStyle}">${badgeText}</span>` : ""}
+                    <img src="${img}" alt="${p.name}" class="${isOutOfStock ? "opacity-75" : ""}">
                 </div>
-                <p class="text-[11px] uppercase tracking-widest text-gray-400 mt-3">${p.category || "Collection"}</p>
-                <h3 class="text-sm font-bold mt-1 group-hover:text-coral transition">${p.name}</h3>
-                <p class="text-sm font-semibold text-coral mt-1">৳${Number(p.price || 0).toLocaleString("en-BD")}</p>
+                <div class="product-card-body">
+                    <p class="product-cat">${p.category || "Collection"}</p>
+                    <h3>${p.name}</h3>
+                    <p class="product-price">৳${Number(p.price || 0).toLocaleString("en-BD")}</p>
+                </div>
             </a>
         `;
     }).join("");

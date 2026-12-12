@@ -42,24 +42,24 @@
 <body class="font-sans bg-white text-dark">
 
     <!-- Announcement Bar -->
-    <div class="bg-dark text-white text-center py-2 text-xs tracking-widest">
+    <div class="bg-dark text-white text-center py-2 text-[11px] font-medium tracking-[0.2em]">
         FREE SHIPPING ON ORDERS OVER ৳3000
     </div>
 
-    <!-- Navigation -->
-    <header class="w-full bg-white border-b border-gray-100 relative">
+    <!-- Glassmorphism Sticky Navigation -->
+    <header id="main-header" class="sticky top-0 z-50 w-full bg-white/75 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_4px_24px_rgba(23,23,23,0.04)] transition-all duration-300">
 
-        <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
             <!-- Brand Logo -->
-            <a href="index.html" class="flex items-center gap-3">
+            <a href="index.html" class="flex items-center gap-3 group">
 
-                <div class="w-11 h-11 rounded-full bg-coral flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-coral flex items-center justify-center shadow-sm group-hover:scale-105 transition duration-300">
 
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="white" stroke-width="1.7"
                         stroke-linecap="round" stroke-linejoin="round"
-                        class="w-7 h-7">
+                        class="w-6 h-6">
 
                         <path d="M12 7V5.5a2.5 2.5 0 1 1 2.5 2.5"/>
                         <path d="M12 8L3 14v2h18v-2L12 8Z"/>
@@ -69,71 +69,84 @@
                 </div>
 
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight">
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-tight leading-none">
                         twenty<span class="text-coral">.</span>
                     </h1>
 
-                    <p class="text-[9px] tracking-[3px] uppercase text-gray-500">
+                    <p class="text-[8px] tracking-[3px] uppercase text-gray-500 mt-1">
                         Everyday Fashion
                     </p>
                 </div>
 
             </a>
 
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center gap-9 text-sm font-medium">
+            <!-- Desktop Menu (Pill Glass Container) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium bg-black/[0.03] px-7 py-2.5 rounded-full border border-black/[0.04]">
 
-                <a href="index.html" class="hover:text-coral transition">Home</a>
-                <a href="shop.html" class="hover:text-coral transition">Shop</a>
-                <a href="shop.html?category=men" class="hover:text-coral transition">Men</a>
-                <a href="shop.html?category=women" class="hover:text-coral transition">Women</a>
-                <a href="shop.html?category=accessories" class="hover:text-coral transition">Accessories</a>
+                <a href="index.html" class="relative py-0.5 text-coral font-semibold after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-full after:h-[2px] after:bg-coral after:rounded-full">
+                    Home
+                </a>
+                <a href="shop.html" class="relative py-0.5 hover:text-coral transition after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 hover:after:w-full after:h-[2px] after:bg-coral after:rounded-full after:transition-all after:duration-300">
+                    Shop
+                </a>
+                <a href="shop.html?category=men" class="relative py-0.5 hover:text-coral transition after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 hover:after:w-full after:h-[2px] after:bg-coral after:rounded-full after:transition-all after:duration-300">
+                    Men
+                </a>
+                <a href="shop.html?category=women" class="relative py-0.5 hover:text-coral transition after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 hover:after:w-full after:h-[2px] after:bg-coral after:rounded-full after:transition-all after:duration-300">
+                    Women
+                </a>
+                <a href="shop.html?category=accessories" class="relative py-0.5 hover:text-coral transition after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:w-0 hover:after:w-full after:h-[2px] after:bg-coral after:rounded-full after:transition-all after:duration-300">
+                    Accessories
+                </a>
 
             </div>
 
             <!-- Navigation Icons -->
-            <div class="flex items-center gap-5">
+            <div class="flex items-center gap-2 sm:gap-3">
 
-                <button id="nav-search-btn" type="button" aria-label="Search" class="hover:text-coral transition">
+                <button id="nav-search-btn" type="button" aria-label="Search"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/5 hover:text-coral transition">
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.7"
-                        class="w-6 h-6">
+                        class="w-5 h-5">
                         <circle cx="11" cy="11" r="7"/>
                         <path d="m16 16 4 4"/>
                     </svg>
                 </button>
 
-                <a href="login.html" aria-label="Account" class="hover:text-coral">
+                <a href="login.html" aria-label="Account"
+                    class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/5 hover:text-coral transition">
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.7"
-                        class="w-6 h-6">
+                        class="w-5 h-5">
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>
                     </svg>
                 </a>
 
                 <a href="cart.html" aria-label="Shopping cart"
-                    class="relative hover:text-coral">
+                    class="relative w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/5 hover:text-coral transition">
 
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.7"
-                        class="w-6 h-6">
+                        class="w-5 h-5">
                         <path d="M3 3h2l2.5 12h11L21 7H6"/>
                         <circle cx="9" cy="20" r="1"/>
                         <circle cx="18" cy="20" r="1"/>
                     </svg>
 
                     <span id="cart-count"
-                        class="absolute -top-2 -right-2 bg-coral text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+                        class="absolute top-1 right-1 bg-coral text-white text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center">
                         0
                     </span>
 
                 </a>
 
-                <button id="menu-toggle" class="md:hidden" aria-label="Open menu">
+                <button id="menu-toggle" aria-label="Open menu"
+                    class="md:hidden w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/5 transition">
                     <svg viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2"
-                        class="w-6 h-6">
+                        class="w-5 h-5">
                         <path d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
                 </button>
@@ -142,32 +155,32 @@
 
         </nav>
 
-        <!-- Search Overlay Bar -->
-        <div id="search-bar-overlay" class="hidden bg-cream border-t border-gray-200 px-6 py-4">
+        <!-- Glass Search Overlay Bar -->
+        <div id="search-bar-overlay" class="hidden bg-white/85 backdrop-blur-xl border-t border-black/[0.06] px-6 py-4">
             <form id="nav-search-form" class="max-w-2xl mx-auto flex items-center gap-2">
                 <input
                     type="text"
                     id="nav-search-input"
                     placeholder="Search shirts, dresses, accessories..."
-                    class="w-full bg-white border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:border-coral"
+                    class="w-full bg-white/90 border border-gray-300/80 rounded-full px-5 py-2.5 text-sm focus:outline-none focus:border-coral"
                     required
                 />
-                <button type="submit" class="bg-coral text-white px-6 py-2.5 text-sm font-semibold hover:bg-dark transition">
+                <button type="submit" class="bg-coral text-white rounded-full px-6 py-2.5 text-sm font-semibold hover:bg-dark transition">
                     Search
                 </button>
-                <button type="button" id="close-search-btn" aria-label="Close search" class="px-3 py-2.5 text-gray-500 hover:text-dark text-sm">
+                <button type="button" id="close-search-btn" aria-label="Close search" class="w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-black/5 hover:text-dark text-sm transition">
                     ✕
                 </button>
             </form>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-5 space-y-4 text-sm">
-            <a href="index.html" class="block">Home</a>
-            <a href="shop.html" class="block">Shop</a>
-            <a href="shop.html?category=men" class="block">Men</a>
-            <a href="shop.html?category=women" class="block">Women</a>
-            <a href="shop.html?category=accessories" class="block">Accessories</a>
+        <!-- Mobile Glass Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-xl border-t border-black/[0.06] px-6 py-5 space-y-3 text-sm font-medium">
+            <a href="index.html" class="block py-1.5 text-coral font-semibold">Home</a>
+            <a href="shop.html" class="block py-1.5 hover:text-coral transition">Shop</a>
+            <a href="shop.html?category=men" class="block py-1.5 hover:text-coral transition">Men</a>
+            <a href="shop.html?category=women" class="block py-1.5 hover:text-coral transition">Women</a>
+            <a href="shop.html?category=accessories" class="block py-1.5 hover:text-coral transition">Accessories</a>
         </div>
 
     </header>
